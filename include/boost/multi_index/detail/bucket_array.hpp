@@ -162,7 +162,7 @@ public:
 
   void clear(pointer end_)
   {
-    for(base_pointer x=begin(),y=end();x!=y;++x)x->prior()=pointer(0);
+    for(base_pointer x=begin(),y=end();x<y;++x)x->prior()=pointer(0);
     end()->prior()=end_->prior()=end_;
     end_->next()=end();
  }
