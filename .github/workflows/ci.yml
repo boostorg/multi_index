@@ -11,7 +11,6 @@ on:
 
 env:
   UBSAN_OPTIONS: print_stacktrace=1
-  ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION: true
 
 jobs:
   posix:
@@ -56,7 +55,7 @@ jobs:
             install: g++-9-multilib
             address-model: 32,64
           - toolset: gcc-10
-            cxxstd: "11,14,17,2a"
+            cxxstd: "11,14,17,20"
             os: ubuntu-22.04
             install: g++-10-multilib
             address-model: 32,64
@@ -76,7 +75,7 @@ jobs:
             install: g++-13-multilib
             address-model: 32,64
           - toolset: gcc-14
-            cxxstd: "11,14,17,20,2b"
+            cxxstd: "11,14,17,20,23"
             os: ubuntu-24.04
             install: g++-14-multilib
             address-model: 32,64
@@ -87,7 +86,7 @@ jobs:
             install: g++-15-multilib
             address-model: 32,64
           - toolset: gcc-16
-            cxxstd: "11,14,17,20,23,2c"
+            cxxstd: "11,14,17,20,23,26"
             container: ubuntu:26.04
             os: ubuntu-latest
             install: g++-16-multilib
@@ -136,13 +135,13 @@ jobs:
             install: clang-9
           - toolset: clang
             compiler: clang++-10
-            cxxstd: "11,14,17,2a"
+            cxxstd: "11,14,17,20"
             container: ubuntu:20.04
             os: ubuntu-latest
             install: clang-10
           - toolset: clang
             compiler: clang++-11
-            cxxstd: "11,14,17,2a"
+            cxxstd: "11,14,17,20"
             container: ubuntu:20.04
             os: ubuntu-latest
             install: clang-11
@@ -178,19 +177,19 @@ jobs:
             install: clang-16
           - toolset: clang
             compiler: clang++-17
-            cxxstd: "11,14,17,20,2b"
+            cxxstd: "11,14,17,20,23"
             container: ubuntu:24.04
             os: ubuntu-latest
             install: clang-17
           - toolset: clang
             compiler: clang++-18
-            cxxstd: "11,14,17,20,2b"
+            cxxstd: "11,14,17,20,23,2c"
             container: ubuntu:24.04
             os: ubuntu-latest
             install: clang-18
           - toolset: clang
             compiler: clang++-19
-            cxxstd: "11,14,17,20,2b"
+            cxxstd: "11,14,17,20,23,2c"
             container: ubuntu:24.04
             os: ubuntu-latest
             install: clang-19
@@ -201,8 +200,22 @@ jobs:
             os: ubuntu-latest
             install: clang-20
           - toolset: clang
+            compiler: clang++-21
+            cxxstd: "11,14,17,20,23,2c"
+            container: ubuntu:26.04
+            os: ubuntu-latest
+            install: clang-21
+          - toolset: clang
+            compiler: clang++-22
+            cxxstd: "11,14,17,20,23,2c"
+            container: ubuntu:26.04
+            os: ubuntu-latest
+            install: clang-22
+          - toolset: gcc-13
             cxxstd: "11,14,17,20,2b"
-            os: macos-14
+            os: ubuntu-24.04-arm
+            install: g++-13
+            address-model: 64            
           - toolset: clang
             cxxstd: "11,14,17,20,23,2c"          
             os: macos-15
@@ -214,9 +227,11 @@ jobs:
     container:
       image: ${{matrix.container}}
       volumes:
-        - /node20217:/node20217:rw,rshared
-        - ${{ startsWith(matrix.container, 'ubuntu:1') && '/node20217:/__e/node20:ro,rshared' || ' ' }}
-
+        - /node20_217:/node20_217:rw,rshared
+        - /node24_217:/node24_217:rw,rshared
+        - ${{ startsWith(matrix.container, 'ubuntu:1') && '/node20_217:/__e/node20:ro,rshared' || ' ' }}
+        - ${{ startsWith(matrix.container, 'ubuntu:1') && '/node24_217:/__e/node24:ro,rshared' || ' ' }}
+          
     defaults:
       run:
         shell: bash
@@ -228,11 +243,13 @@ jobs:
           apt-get update
           apt-get -y install sudo python3 git g++ curl xz-utils
           if [[ "${{matrix.container}}" == "ubuntu:1"* ]]; then
-            # Node 20 doesn't work with Ubuntu 16/18  glibc: https://github.com/actions/checkout/issues/1590
-            curl -sL https://archives.boost.io/misc/node/node-v20.9.0-linux-x64-glibc-217.tar.xz | tar -xJ --strip-components 1 -C /node20217
-          fi
+            # Node 20/24 don't work with Ubuntu 16/18  glibc: https://github.com/actions/checkout/issues/1590
+            curl -sL https://archives.boost.io/misc/node/node-v20.9.0-linux-x64-glibc-217.tar.xz | tar -xJ --strip-components 1 -C /node20_217
+            mkdir -p /node24_217
+            cp -r /node20_217/* /node24_217/
+          fi          
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install packages
         if: matrix.install
@@ -290,11 +307,19 @@ jobs:
             cxxstd: "11,14,17,2a"
             addrmd: 64
             os: windows-2022
-
+          - toolset: msvc-14.5
+            cxxstd: "14,17,20,latest"
+            addrmd: 32,64
+            os: windows-2025-vs2026
+          - toolset: msvc-14.5
+            cxxstd: "14,17,20,latest"
+            addrmd: 64
+            os: windows-11-arm
+            
     runs-on: ${{matrix.os}}
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup Boost
         shell: cmd
