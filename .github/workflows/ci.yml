@@ -55,7 +55,7 @@ jobs:
             install: g++-9-multilib
             address-model: 32,64
           - toolset: gcc-10
-            cxxstd: "11,14,17,2a"
+            cxxstd: "11,14,17,20"
             os: ubuntu-22.04
             install: g++-10-multilib
             address-model: 32,64
@@ -75,7 +75,7 @@ jobs:
             install: g++-13-multilib
             address-model: 32,64
           - toolset: gcc-14
-            cxxstd: "11,14,17,20,2b"
+            cxxstd: "11,14,17,20,23"
             os: ubuntu-24.04
             install: g++-14-multilib
             address-model: 32,64
@@ -86,7 +86,7 @@ jobs:
             install: g++-15-multilib
             address-model: 32,64
           - toolset: gcc-16
-            cxxstd: "11,14,17,20,23,2c"
+            cxxstd: "11,14,17,20,23,26"
             container: ubuntu:26.04
             os: ubuntu-latest
             install: g++-16-multilib
@@ -135,13 +135,13 @@ jobs:
             install: clang-9
           - toolset: clang
             compiler: clang++-10
-            cxxstd: "11,14,17,2a"
+            cxxstd: "11,14,17,20"
             container: ubuntu:20.04
             os: ubuntu-latest
             install: clang-10
           - toolset: clang
             compiler: clang++-11
-            cxxstd: "11,14,17,2a"
+            cxxstd: "11,14,17,20"
             container: ubuntu:20.04
             os: ubuntu-latest
             install: clang-11
@@ -177,19 +177,19 @@ jobs:
             install: clang-16
           - toolset: clang
             compiler: clang++-17
-            cxxstd: "11,14,17,20,2b"
+            cxxstd: "11,14,17,20,23"
             container: ubuntu:24.04
             os: ubuntu-latest
             install: clang-17
           - toolset: clang
             compiler: clang++-18
-            cxxstd: "11,14,17,20,2b"
+            cxxstd: "11,14,17,20,23,2c"
             container: ubuntu:24.04
             os: ubuntu-latest
             install: clang-18
           - toolset: clang
             compiler: clang++-19
-            cxxstd: "11,14,17,20,2b"
+            cxxstd: "11,14,17,20,23,2c"
             container: ubuntu:24.04
             os: ubuntu-latest
             install: clang-19
@@ -199,6 +199,18 @@ jobs:
             container: ubuntu:24.04
             os: ubuntu-latest
             install: clang-20
+          - toolset: clang
+            compiler: clang++-21
+            cxxstd: "11,14,17,20,23,2c"
+            container: ubuntu:26.04
+            os: ubuntu-latest
+            install: clang-21
+          - toolset: clang
+            compiler: clang++-22
+            cxxstd: "11,14,17,20,23,2c"
+            container: ubuntu:26.04
+            os: ubuntu-latest
+            install: clang-22
           - toolset: clang
             cxxstd: "11,14,17,20,23,2c"          
             os: macos-15
@@ -290,7 +302,11 @@ jobs:
             cxxstd: "11,14,17,2a"
             addrmd: 64
             os: windows-2022
-
+          - toolset: msvc-14.5
+            cxxstd: "14,17,20,latest"
+            addrmd: 32,64
+            os: windows-2025-vs2026
+    
     runs-on: ${{matrix.os}}
 
     steps:
