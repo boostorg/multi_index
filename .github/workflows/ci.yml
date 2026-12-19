@@ -11,7 +11,6 @@ on:
 
 env:
   UBSAN_OPTIONS: print_stacktrace=1
-  ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION: true
 
 jobs:
   posix:
@@ -233,7 +232,7 @@ jobs:
             cp -r /node20_217/* /node24_217/
           fi          
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install packages
         if: matrix.install
@@ -295,7 +294,7 @@ jobs:
     runs-on: ${{matrix.os}}
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup Boost
         shell: cmd
