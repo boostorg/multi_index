@@ -523,4 +523,24 @@ void test_modifiers()
     BOOST_TEST(ohc.size()==1);
     ohc.clear();
   }
+
+  /* https://github.com/boostorg/multi_index/issues/93 */
+
+  {
+    typedef multi_index_container<
+      int,
+      indexed_by<ordered_unique<identity<int> > >
+    > int_set;
+
+    int_set s;
+    int_set::iterator zero=s.insert(0).first;
+    s.insert(1);
+    s.insert(-1);
+
+    /* The duplicate precedes the insertion point but is not its parent. */
+    std::pair<int_set::iterator,bool> p=s.insert(0);
+    BOOST_TEST(!p.second);
+    BOOST_TEST(p.first==zero);
+    BOOST_TEST(s.insert(-2).second);
+  }
 }

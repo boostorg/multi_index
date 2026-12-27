@@ -1154,29 +1154,23 @@ private:
   {
     index_node_type* y=header();
     index_node_type* x=root();
+    index_node_type* pred=0;
     bool c=true;
     while(x){
       y=x;
       c=comp_(k,key(x->value()));
+      /* The last right turn gives the predecessor of the insertion point. */
+      if(!c)pred=x;
       x=index_node_type::from_impl(c?x->left():x->right());
     }
-    index_node_type* yy=y;
-    if(c){
-      if(yy==leftmost()){
-        inf.side=to_left;
-        inf.pos=y->impl();
-        return true;
-      }
-      else index_node_type::decrement(yy);
-    }
 
-    if(comp_(key(yy->value()),k)){
+    if(!pred||comp_(key(pred->value()),k)){
       inf.side=c?to_left:to_right;
       inf.pos=y->impl();
       return true;
     }
     else{
-      inf.pos=yy->impl();
+      inf.pos=pred->impl();
       return false;
     }
   }
